@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portal — Sign In</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-50: #E6F1FB;
+    --blue-200: #85B7EB;
+    --blue-600: #185FA5;
+    --blue-800: #0C447C;
+    --blue-900: #042C53;
+    --teal-50: #E1F5EE;
+    --teal-600: #0F6E56;
+    --gray-50: #F1EFE8;
+    --gray-100: #D3D1C7;
+    --gray-400: #888780;
+    --gray-600: #5F5E5A;
+    --gray-900: #2C2C2A;
+    --red-600: #A32D2D;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--blue-900);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Subtle grid pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  /* Accent circle top-right */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -120px;
+    right: -120px;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: var(--blue-600);
+    opacity: 0.18;
+    pointer-events: none;
+  }
+
+  .wrapper {
+    display: flex;
+    width: 100%;
+    max-width: 900px;
+    min-height: 520px;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(4,44,83,0.45);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Left panel */
+  .panel-left {
+    width: 42%;
+    background: var(--blue-800);
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .panel-left::before {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    left: -60px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: var(--blue-600);
+    opacity: 0.35;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--blue-200);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .brand-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--blue-900);
+  }
+
+  .brand-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -0.2px;
+  }
+
+  .panel-tagline {
+    position: relative;
+    z-index: 1;
+  }
+
+  .panel-tagline h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.25;
+    margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+  }
+
+  .panel-tagline h1 span {
+    color: var(--blue-200);
+  }
+
+  .panel-tagline p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat {
+    background: rgba(255,255,255,0.08);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    border: 0.5px solid rgba(255,255,255,0.12);
+  }
+
+  .stat-number {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--blue-200);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Right panel */
+  .panel-right {
+    flex: 1;
+    padding: 3rem 2.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #fff;
+  }
+
+  .form-header {
+    margin-bottom: 2rem;
+  }
+
+  .form-header h2 {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gray-900);
+    letter-spacing: -0.4px;
+    margin-bottom: 6px;
+  }
+
+  .form-header p {
+    font-size: 14px;
+    color: var(--gray-400);
+  }
+
+  .error-banner {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    background: #fff0f0;
+    border: 0.5px solid #f7c1c1;
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--red-600);
+    margin-bottom: 1.25rem;
+  }
+
+  .error-banner.visible {
+    display: flex;
+  }
+
+  .error-banner svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: var(--red-600);
+    stroke-width: 2;
+    flex-shrink: 0;
+  }
+
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--gray-600);
+    margin-bottom: 6px;
+  }
+
+  .input-wrap {
+    position: relative;
+  }
+
+  .input-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: var(--gray-400);
+    stroke-width: 1.75;
+    pointer-events: none;
+  }
+
+  input[type="text"],
+  input[type="password"] {
+    width: 100%;
+    height: 44px;
+    padding: 0 14px 0 40px;
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    color: var(--gray-900);
+    background: var(--gray-50);
+    outline: none;
+    transition: border-color 0.15s, background 0.15s;
+    font-family: inherit;
+  }
+
+  input[type="text"]:focus,
+  input[type="password"]:focus {
+    border-color: var(--blue-600);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(24,95,165,0.12);
+  }
+
+  .input-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 2px;
+    color: var(--gray-400);
+    display: flex;
+  }
+
+  .input-toggle svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+  }
+
+  .row-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+
+  .remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--gray-600);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .remember input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--blue-600);
+    cursor: pointer;
+  }
+
+  .forgot {
+    font-size: 13px;
+    color: var(--blue-600);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .forgot:hover {
+    text-decoration: underline;
+  }
+
+  .btn-login {
+    width: 100%;
+    height: 46px;
+    background: var(--blue-800);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    letter-spacing: -0.1px;
+    transition: background 0.15s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-login:hover {
+    background: var(--blue-900);
+  }
+
+  .btn-login:active {
+    transform: scale(0.99);
+  }
+
+  .btn-login.loading {
+    opacity: 0.75;
+    cursor: not-allowed;
+  }
+
+  .spinner {
+    display: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255,255,255,0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  .btn-login.loading .spinner { display: block; }
+  .btn-login.loading .btn-text { display: none; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 1.5rem 0;
+    color: var(--gray-100);
+    font-size: 12px;
+    color: var(--gray-400);
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--gray-100);
+  }
+
+  .btn-sso {
+    width: 100%;
+    height: 44px;
+    background: #fff;
+    color: var(--gray-600);
+    border: 1px solid var(--gray-100);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .btn-sso:hover {
+    background: var(--gray-50);
+    border-color: var(--gray-400);
+  }
+
+  .btn-sso svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .footer-note {
+    margin-top: 1.5rem;
+    font-size: 12px;
+    color: var(--gray-400);
+    text-align: center;
+  }
+
+  .footer-note a {
+    color: var(--blue-600);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  /* Success state */
+  .success-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .success-screen.visible {
+    display: flex;
+  }
+
+  .success-icon {
+    width: 60px;
+    height: 60px;
+    background: var(--teal-50);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .success-icon svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: var(--teal-600);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .success-screen h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gray-900);
+  }
+
+  .success-screen p {
+    font-size: 14px;
+    color: var(--gray-400);
+    max-width: 260px;
+  }
+
+  @media (max-width: 620px) {
+    .panel-left { display: none; }
+    .wrapper { max-width: 420px; }
+    .panel-right { padding: 2.25rem 1.75rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <!-- Left panel -->
+  <div class="panel-left">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 3L2 9l10 6 10-6-10-6zM2 15l10 6 10-6M2 12l10 6 10-6"/>
+        </svg>
+      </div>
+      <span class="brand-name">EduPortal</span>
+    </div>
+
+    <div class="panel-tagline">
+      <h1>Your learning<br><span>journey starts</span><br>here.</h1>
+      <p>Access courses, grades, schedules, and resources all in one place.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-number">12K+</div>
+        <div class="stat-label">Students</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">340+</div>
+        <div class="stat-label">Courses</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">98%</div>
+        <div class="stat-label">Satisfaction</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">50+</div>
+        <div class="stat-label">Departments</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right panel -->
+  <div class="panel-right">
+    <!-- Login form -->
+    <div id="login-form">
+      <div class="form-header">
+        <h2>Sign in</h2>
+        <p>Use your student ID and password to continue.</p>
+      </div>
+
+      <div class="error-banner" id="error-banner" role="alert">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="error-text">Invalid student ID or password.</span>
+      </div>
+
+      <div class="form-group">
+        <label for="student-id">Student ID</label>
+        <div class="input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <input type="text" id="student-id" placeholder="e.g. STU-20240001" autocomplete="username" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" />
+          <button class="input-toggle" type="button" id="toggle-pw" aria-label="Show password">
+            <svg id="eye-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="row-between">
+        <label class="remember">
+          <input type="checkbox" id="remember" />
+          Remember me
+        </label>
+        <a href="#" class="forgot">Forgot password?</a>
+      </div>
+
+      <button class="btn-login" id="btn-login" type="button">
+        <span class="btn-text">Sign in</span>
+        <div class="spinner"></div>
+      </button>
+
+      <div class="divider">or</div>
+
+      <button class="btn-sso" type="button">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" stroke="#185FA5" stroke-width="2" stroke-linecap="round"/>
+          <polyline points="16 6 12 2 8 6" stroke="#185FA5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="12" y1="2" x2="12" y2="15" stroke="#185FA5" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Sign in with College SSO
+      </button>
+
+      <p class="footer-note">
+        Need access? <a href="#">Contact your department</a> or <a href="#">IT helpdesk</a>.
+      </p>
+    </div>
+
+    <!-- Success screen -->
+    <div class="success-screen" id="success-screen">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h2>Welcome back!</h2>
+      <p id="welcome-name" style="font-size:15px; color:#2C2C2A; font-weight:500;"></p>
+      <p>Redirecting you to your dashboard…</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const btn = document.getElementById('btn-login');
+  const errorBanner = document.getElementById('error-banner');
+  const errorText = document.getElementById('error-text');
+  const pwInput = document.getElementById('password');
+  const idInput = document.getElementById('student-id');
+  const togglePw = document.getElementById('toggle-pw');
+
+  // Demo credentials
+  const DEMO = { id: 'STU-20240001', password: 'password123', name: 'Arjun Sharma' };
+
+  togglePw.addEventListener('click', () => {
+    const isPassword = pwInput.type === 'password';
+    pwInput.type = isPassword ? 'text' : 'password';
+    document.getElementById('eye-icon').innerHTML = isPassword
+      ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
+      : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+  });
+
+  function showError(msg) {
+    errorText.textContent = msg;
+    errorBanner.classList.add('visible');
+    idInput.style.borderColor = '#E24B4A';
+    pwInput.style.borderColor = '#E24B4A';
+  }
+
+  function clearError() {
+    errorBanner.classList.remove('visible');
+    idInput.style.borderColor = '';
+    pwInput.style.borderColor = '';
+  }
+
+  [idInput, pwInput].forEach(el => el.addEventListener('input', clearError));
+
+  btn.addEventListener('click', () => {
+    const id = idInput.value.trim();
+    const pw = pwInput.value;
+
+    if (!id) { showError('Please enter your student ID.'); idInput.focus(); return; }
+    if (!pw) { showError('Please enter your password.'); pwInput.focus(); return; }
+
+    btn.classList.add('loading');
+    btn.disabled = true;
+
+    setTimeout(() => {
+      btn.classList.remove('loading');
+      btn.disabled = false;
+
+      if (id === DEMO.id && pw === DEMO.password) {
+        document.getElementById('login-form').style.display = 'none';
+        const ss = document.getElementById('success-screen');
+        document.getElementById('welcome-name').textContent = DEMO.name;
+        ss.classList.add('visible');
+      } else {
+        showError('Invalid student ID or password. Try STU-20240001 / password123');
+      }
+    }, 1400);
+  });
+
+  // Enter key support
+  [idInput, pwInput].forEach(el => el.addEventListener('keydown', e => {
+    if (e.key === 'Enter') btn.click();
+  }));
+</script>
+</body>
+</html>
